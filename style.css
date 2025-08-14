@@ -1,43 +1,50 @@
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
+    font-family: "Segoe UI", sans-serif;
+    background: #f5f7fa;
     margin: 0;
     padding: 0;
   }
   
   .container {
-    width: 400px;
+    max-width: 500px;
     background: #fff;
     padding: 20px;
-    margin: 50px auto;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
   
   h1 {
     text-align: center;
     margin-bottom: 20px;
+    color: #333;
   }
   
   .task-input {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
   }
   
-  .task-input input {
-    flex: 1;
+  .task-input input, .task-input button {
     padding: 10px;
+    border-radius: 8px;
     border: 1px solid #ccc;
-    border-radius: 5px;
+  }
+  
+  #taskTitle {
+    flex: 2;
+  }
+  
+  #taskDate {
+    flex: 1;
   }
   
   .task-input button {
     background: #4CAF50;
     color: white;
     border: none;
-    padding: 10px 15px;
     cursor: pointer;
-    border-radius: 5px;
   }
   
   .task-input button:hover {
@@ -53,27 +60,52 @@ body {
   .task-item {
     display: flex;
     justify-content: space-between;
-    padding: 10px;
-    margin: 5px 0;
-    background: #f9f9f9;
-    border-radius: 5px;
+    align-items: center;
+    background: #f9fafc;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    transition: background 0.3s;
   }
   
-  .task-item.completed {
+  .task-item.completed span {
     text-decoration: line-through;
     color: gray;
+  }
+  
+  .task-date {
+    font-size: 0.85em;
+    color: #666;
+  }
+  
+  .overdue {
+    color: red;
+    font-weight: bold;
+  }
+  
+  .delete-btn, .complete-btn {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .complete-btn {
+    background: #2196F3;
+    color: white;
   }
   
   .delete-btn {
     background: red;
     color: white;
-    border: none;
-    padding: 5px 8px;
-    cursor: pointer;
-    border-radius: 3px;
   }
   
-  .delete-btn:hover {
-    background: darkred;
+  @media (max-width: 500px) {
+    .task-input {
+      flex-direction: column;
+    }
+    #taskTitle, #taskDate, .task-input button {
+      flex: 1 100%;
+    }
   }
   
